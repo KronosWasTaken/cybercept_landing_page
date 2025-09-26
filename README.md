@@ -6,6 +6,7 @@ A modern, responsive website for Cybercept cybersecurity services built with Rea
 
 - **Modern Design**: Clean, professional cybersecurity-themed interface
 - **Responsive Layout**: Optimized for desktop, tablet, and mobile devices
+- **Professional Animations**: Smooth Motion animations for enhanced UX
 - **Interactive Components**: Expandable service towers, animated elements
 - **Service Showcase**: 10 specialized cybersecurity service towers
 - **Contact Integration**: Direct links to support and social media
@@ -15,6 +16,7 @@ A modern, responsive website for Cybercept cybersecurity services built with Rea
 
 - **Frontend**: React 18 + TypeScript
 - **Styling**: Tailwind CSS + Custom CSS
+- **Animations**: Motion (Framer Motion)
 - **Build Tool**: Vite
 - **UI Components**: Custom components with Lucide React icons
 - **Package Manager**: pnpm
@@ -32,7 +34,7 @@ Before running this project, make sure you have:
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/KronosWasTaken/Cybercept.git
 cd Cybercept
 ```
 
@@ -59,7 +61,7 @@ Or using npm:
 npm run dev
 ```
 
-The application will be available at `http://localhost:5173`
+The application will be available at `http://localhost:8080`
 
 ### 4. Build for Production
 
@@ -91,6 +93,13 @@ Cybercept/
 │   ├── lovable-uploads/        # Image assets
 │   └── cybercept.svg          # Company logo
 ├── src/
+│   ├── animations/           # Motion animation configurations
+│   │   ├── fadeIn.ts        # Fade in animations
+│   │   ├── stagger.ts       # Staggered animations
+│   │   ├── hover.ts         # Hover effects
+│   │   ├── scroll.ts        # Scroll-triggered animations
+│   │   ├── loading.ts       # Loading animations
+│   │   └── index.ts         # Animation exports
 │   ├── components/            # React components
 │   │   ├── ui/               # Reusable UI components
 │   │   ├── Header.tsx        # Navigation header
@@ -129,6 +138,14 @@ To add new services to the service towers:
 2. Add new service objects to the `serviceTowers` array
 3. Follow the existing pattern for structure
 
+### Adding Animations
+To add new animations:
+
+1. Create animation variants in `src/animations/`
+2. Import and use in components with `motion` components
+3. Use `whileInView` for scroll-triggered animations
+4. Use `whileHover` for hover effects
+
 ### Updating Contact Information
 Edit `src/components/FooterSection.tsx` to update:
 - Company name
@@ -144,11 +161,6 @@ The website is fully responsive with breakpoints:
 - **Desktop**: > 1024px
 
 ## 🚀 Deployment
-
-### Vercel (Recommended)
-1. Connect your GitHub repository to Vercel
-2. Vercel will automatically detect the Vite configuration
-3. Deploy with zero configuration
 
 ### Netlify
 1. Build the project: `pnpm build`
